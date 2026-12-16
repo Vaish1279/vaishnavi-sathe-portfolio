@@ -1128,43 +1128,60 @@ a.doc-row:hover { background: #ffffff06; padding-left: 17px; }
     font-size: 8px;
   }
 }
-
-/* =================================
-   MOBILE HERO FLOATING CHIPS FIX
-================================= */
+/* MOBILE FLOATING CHIP POSITION FIX */
 
 @media screen and (max-width: 768px) {
 
   .hero-right {
     position: relative !important;
-    width: 100%;
     overflow: visible !important;
-    padding: 22px 0;
   }
 
   .floating-chip {
     position: absolute !important;
-    animation: none !important;
     transition: none !important;
-    transform: none !important;
     white-space: nowrap;
     z-index: 5;
   }
 
-  /* Top box */
   .chip-one {
-    top: 0 !important;
+    top: -12px !important;
     left: 5px !important;
     right: auto !important;
     bottom: auto !important;
+
+    animation: mobileFloatOne 4s ease-in-out infinite !important;
   }
 
-  /* Bottom box */
   .chip-two {
-    bottom: 0 !important;
+    bottom: -12px !important;
     right: 5px !important;
     left: auto !important;
     top: auto !important;
+
+    animation: mobileFloatTwo 5s ease-in-out infinite !important;
   }
 
+}
+
+/* Gentle floating without changing position */
+
+@keyframes mobileFloatOne {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes mobileFloatTwo {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
 }
